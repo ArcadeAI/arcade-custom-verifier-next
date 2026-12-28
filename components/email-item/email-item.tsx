@@ -11,7 +11,7 @@ import { Separator } from "@/components/ui/separator"
 
 export interface Email {
   subject: string
-  from: string
+  from_: string
   date?: string
   body: string
 }
@@ -52,7 +52,7 @@ export default function EmailItem({ email, index }: EmailItemProps) {
                   <div className="flex items-center space-x-2">
                     <User className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                     <span className="text-sm text-muted-foreground truncate">
-                      {email.from || 'Unknown sender'}
+                      {email.from_ || 'Unknown sender'}
                     </span>
                     {email.date && (
                       <>

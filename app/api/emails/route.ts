@@ -31,8 +31,16 @@ async function loadEmails(emailCount: number, user_id: string) {
     user_id: user_id,
     input: {
       n_emails: emailCount,
+      include_body: true,
     },
   })
+
+  // A failed tool call still returns HTTP 200, with the error in the output
+  if (!list_emails_response.success) {
+    console.error(`${toolName} failed`, list_emails_response.output?.error)
+    return { error: `${toolName} failed` }
+  }
+
   return {
     emails: (list_emails_response.output?.value as any)?.emails
   }
@@ -53,5 +61,5 @@ export async function GET(request: NextRequest) {
   }
   const response = await loadEmails(parseInt(emailCount), data.user.id)
 
-  return NextResponse.json(response)
+  return NextResponse.json(response, { status: 'error' in response ? 502 : 200 })
 }
