@@ -20,7 +20,7 @@ Create a `.env.local` file in the root directory and configure the following var
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=<your supabase url>
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<your supabase anon key>
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<your supabase publishable key>
 ARCADE_API_KEY=<your Arcade API key>
 # Optional: Set your ngrok domain to allow cross-origin requests during development
 NGROK_DOMAIN=<your ngrok domain>
