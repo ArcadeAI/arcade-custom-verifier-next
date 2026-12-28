@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
+import { safeRedirectPath } from '@/lib/safe-redirect'
 import { createClient } from '@/utils/supabase/server'
 
 export async function login(formData: FormData) {
@@ -23,13 +24,8 @@ export async function login(formData: FormData) {
 
   revalidatePath('/', 'layout')
   
-  // Check if there's a redirect parameter
-  const redirectTo = formData.get('redirect') as string
-  if (redirectTo) {
-    redirect(redirectTo)
-  } else {
-    redirect('/')
-  }
+  // Only follow the redirect parameter if it stays on this site
+  redirect(safeRedirectPath(formData.get('redirect')))
 }
 
 export async function signup(formData: FormData) {
@@ -51,13 +47,8 @@ export async function signup(formData: FormData) {
 
   revalidatePath('/', 'layout')
   
-  // Check if there's a redirect parameter
-  const redirectTo = formData.get('redirect') as string
-  if (redirectTo) {
-    redirect(redirectTo)
-  } else {
-    redirect('/')
-  }
+  // Only follow the redirect parameter if it stays on this site
+  redirect(safeRedirectPath(formData.get('redirect')))
 }
 
 export async function logout() {

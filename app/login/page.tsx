@@ -4,7 +4,13 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 
-export default function LoginPage({ searchParams }: { searchParams: { redirect?: string } }) {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ redirect?: string }>
+}) {
+  const { redirect: redirectTo } = await searchParams
+
   return (
     <div className="min-h-dvh flex items-center justify-center p-6">
       <Card className="w-full max-w-sm">
@@ -14,8 +20,8 @@ export default function LoginPage({ searchParams }: { searchParams: { redirect?:
         </CardHeader>
         <CardContent>
           <form className="grid gap-4">
-            {searchParams.redirect && (
-              <input type="hidden" name="redirect" value={searchParams.redirect} />
+            {redirectTo && (
+              <input type="hidden" name="redirect" value={redirectTo} />
             )}
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>

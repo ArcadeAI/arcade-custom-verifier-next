@@ -1,13 +1,11 @@
-"use server"
-
 import { createClient } from "@/utils/supabase/server"
 import { redirect } from "next/navigation"
 import { Arcade } from "@arcadeai/arcadejs"
 import { NextRequest, NextResponse } from "next/server"
 
-export async function loadEmails(emailCount: number, user_id: string) {
+async function loadEmails(emailCount: number, user_id: string) {
   const arcade = new Arcade({
-    apiKey: process.env.ARCDE_API_KEY,
+    apiKey: process.env.ARCADE_API_KEY,
   })
 
   const toolName = "Gmail.ListEmails"
