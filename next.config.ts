@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Don't let `next dev` generate an AGENTS.md
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   ...(process.env.NGROK_DOMAIN && {
     allowedDevOrigins: [process.env.NGROK_DOMAIN]
   }),
